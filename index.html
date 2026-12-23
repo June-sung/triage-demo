@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>응급실 대기 안내 · 시연</title>
+<style>
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; color: #173147; background: #eef5f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.demo { background: #8a4517; color: white; text-align: center; padding: 10px 16px; font-size: 14px; font-weight: 700; }
+header { background: #123b54; color: white; padding: 22px max(20px, calc((100vw - 960px)/2)); }
+header h1 { margin: 0 0 5px; font-size: 24px; } header p { margin: 0; color: #ccdee8; font-size: 14px; }
+main { max-width: 960px; margin: 28px auto; padding: 0 20px 40px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+.card { background: white; border-radius: 20px; box-shadow: 0 8px 26px #244c6114; padding: 26px; margin-bottom: 18px; }
+.eyebrow { font-size: 13px; color: #447284; font-weight: 700; letter-spacing: .03em; }
+h2 { margin: 8px 0 14px; font-size: 21px; } h3 { margin: 0 0 10px; font-size: 17px; }
+.number { color: #0a6272; font-size: 16px; font-weight: 700; }
+.time { font-size: clamp(34px, 7vw, 46px); line-height: 1.15; font-weight: 800; letter-spacing: -.04em; margin: 15px 0 6px; color: #123b54; }
+.muted { color: #536b79; line-height: 1.6; font-size: 14px; margin: 8px 0; }
+.status { padding: 16px; border-radius: 14px; background: #e5f5f1; color: #126454; font-weight: 700; margin: 18px 0 8px; line-height: 1.5; }
+.status.called { background: #fff0d9; color: #80500b; }
+.safety { border-left: 4px solid #c65d40; background: #fff5ef; }
+.safety p { line-height: 1.6; margin: 0; font-size: 15px; }
+button { border: 0; padding: 12px 16px; border-radius: 11px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: #126c7b; color: white; }
+button.secondary { color: #245469; background: #e8f0f3; } button:focus-visible, input:focus-visible { outline: 3px solid #df9d39; outline-offset: 2px; }
+.actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+label { display: block; color: #415e6d; font-size: 14px; font-weight: 600; margin-top: 14px; }
+input[type=range] { width: 100%; accent-color: #126c7b; margin-top: 10px; }
+.small { font-size: 13px; line-height: 1.55; color: #607684; }
+.divider { border: 0; border-top: 1px solid #e2ebef; margin: 20px 0; }
+@media (max-width: 700px) { main { grid-template-columns: 1fr; margin-top: 18px; } .card { padding: 21px; } header h1 { font-size: 21px; } }
+</style>
+</head>
+<body>
+<div class="demo">시연용 · 가상 대기정보입니다. 실제 진료·호출에 사용하지 마세요.</div>
+<header><h1>응급실 대기 안내</h1><p>QR로 접속하는 환자 안내 화면 예시</p></header>
+<main>
+<section aria-label="환자 안내">
+<div class="card">
+<div class="eyebrow">나의 대기 현황 · 예시</div>
+<h2>진료를 기다리고 있습니다</h2>
+<div class="number">가상 접수번호 A-024</div>
+<p class="muted">예상 대기시간</p>
+<div class="time" id="estimate">20–40분</div>
+<p class="muted">추정치이며 중증 환자 우선 진료 등으로 달라질 수 있습니다. 확정된 순서는 아닙니다.</p>
+<div class="status" id="status" role="status" aria-live="polite">● 대기 중 · 아직 호출되지 않았습니다</div>
+<p class="small" id="updated">예시 정보 · 방금 업데이트</p>
+<hr class="divider">
+<h3>대기 장소</h3>
+<p class="muted">직원이 안내한 지정 구역에서 기다려 주세요. 자리를 옮기거나 떠날 때는 직원에게 알려 주세요.</p>
+</div>
+<div class="card safety">
+<h3>상태가 나빠졌나요?</h3>
+<p>증상이 악화되거나 도움이 필요하면 즉시 가까운 직원에게 알려 주세요. 이 화면은 의료진의 관찰이나 재평가를 대신하지 않습니다.</p>
+</div>
+</section>
+<aside>
+<div class="card">
+<div class="eyebrow">시연 조작 · 실제 직원 시스템 아님</div>
+<h2>대기 안내 시험</h2>
+<p class="muted">아래 조작으로 환자 화면의 표시가 어떻게 바뀌는지 확인할 수 있습니다. 실제 대기열이나 병원 시스템과 연결되어 있지 않습니다.</p>
+<label for="minutes">수동 예시 대기시간: <span id="rangeValue">20</span>분부터</label>
+<input type="range" id="minutes" min="0" max="120" step="5" value="20">
+<div class="actions"><button type="button" id="near">곧 호출 예시</button><button type="button" class="secondary" id="reset">대기 중으로 초기화</button></div>
+<hr class="divider">
+<h3>QR 연결 전 확인</h3>
+<p class="small">이 파일은 이 기기에서만 실행됩니다. 실제 QR 이용에는 병원 서버 배포와 대기열 연동이 필요합니다. 이 화면은 알림을 발송하지 않습니다.</p>
+<p class="small">현장 적용 시 직원의 대기구역 관찰·재평가, 호출 확인 및 미응답 대응, 스마트폰 미사용자 대안을 함께 마련해야 합니다.</p>
+</div>
+</aside>
+</main>
+<script>
+const minutes = document.getElementById("minutes");
+const estimate = document.getElementById("estimate");
+const status = document.getElementById("status");
+const updated = document.getElementById("updated");
+function renderTime() {
+  const start = Number(minutes.value);
+  document.getElementById("rangeValue").textContent = start;
+  estimate.textContent = start + "–" + (start + 20) + "분";
+  updated.textContent = "예시 정보 · 방금 업데이트";
+}
+minutes.addEventListener("input", renderTime);
+document.getElementById("near").addEventListener("click", () => {
+  status.textContent = "● 곧 호출 예정 (시연) · 직원이 안내한 장소로 돌아와 주세요";
+  status.classList.add("called");
+  updated.textContent = "예시 정보 · 방금 업데이트";
+});
+document.getElementById("reset").addEventListener("click", () => {
+  minutes.value = 20;
+  status.textContent = "● 대기 중 · 아직 호출되지 않았습니다";
+  status.classList.remove("called");
+  renderTime();
+});
+</script>
+</body>
+</html>
